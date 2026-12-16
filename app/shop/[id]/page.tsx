@@ -1,31 +1,22 @@
-import { notFound } from "next/navigation";
-import { getShop, getMenus, getStaffs } from "shops";
-import ShopHero from "@/components/ShopHero";
-import ShopMenuList from "@/components/ShopMenuList";
-import ShopStaffList from "@/components/ShopStaffList";
+import SectionHeading from "@/components/SectionHeading"
+import ShopCard from "@/components/ShopCard";
+import { getShops } from "@/lib/services/shops";
 
-type Props = {
-    params: Promise<{ id: string }>;
-};
+export default async function ShopPage() {
+  const shops = await getShops()
 
-export default async function ShopDetailPage({ params }: Props) {
-    const { id } = await params;
-    const shop = await getShop(id);
-
-    if (!shop) notFound();
-
-    // const menus = await getMenus(id)
-    // const staffs = await getStaffs(id)
-    // 並列でメニューとスタッフ情報を取得するように変更
-    const [menus, staffs] = await Promise.all([getMenus(id), getStaffs(id)]);
-
-    return (
-        <div>
-            <ShopHero shop={shop} />
-            <section className="mt-12 grid gap-12 lg:grid-cols-2">
-                <ShopMenuList menus={menus} />
-                <ShopStaffList staffs={staffs} />
-            </section>
-        </div>
-    );
+  return (
+    <div>
+      <SectionHeading
+        eyebrow="Shops"
+        title="店舗一覧"
+        description="ターゲット層や店舗のコンセプトに合わせて選べるよう、切り口を変えて提案します。"
+      />
+      <div className="mt-8 gap-3 grid md:grid-cols-2 lg:grid-cols-3">
+        {shops.map((shop) => (
+          <ShopCard key={shop.id} shop={shop} />
+        ))}
+      </div>
+    </div>
+  )
 }
