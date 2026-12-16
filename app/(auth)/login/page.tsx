@@ -5,19 +5,22 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import SectionHeading from "@/components/SectionHeading"
 import ui from "@/components/UI"
+import { useAuth } from "@/contexts/AuthContext"
 
 export default function LoginPage() {
     const [isPending, setIsPending] = useState(false)
     const [isError, setIsError] = useState(false)
     // ルーターのインスタンスを取得
     const router = useRouter()
+    const { signInWithGoogle } = useAuth()
 
     const handleClick = async () => {
         setIsPending(true)
         setIsError(false)
 
         try {
-            router.push("/mypage")
+            await signInWithGoogle()
+            router.replace("/mypage")
         } catch {
             setIsError(true)
             setIsPending(false)
