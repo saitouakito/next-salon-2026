@@ -1,6 +1,6 @@
 import SectionHeading from "@/components/SectionHeading";
 import ShopCard from "@/components/ShopCard";
-import { getShops } from "shops";
+import { getShops } from "@/lib/services/shops";
 // Firebase の認証情報を使用するためのインポート
 import { auth } from "@/lib/firebase/client";
 
